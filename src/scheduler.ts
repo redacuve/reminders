@@ -14,6 +14,11 @@ function t() {
   return getLocale(getLang());
 }
 
+function currentHHMM(): string {
+  const now = new Date();
+  return `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+}
+
 export function startScheduler(send: SendFn): void {
   // Check reminders every minute
   cron.schedule('* * * * *', async () => {
@@ -76,8 +81,7 @@ async function checkPomodoros(send: SendFn): Promise<void> {
 }
 
 async function checkRoutines(send: SendFn): Promise<void> {
-  const now = new Date();
-  const currentTime = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+  const currentTime = currentHHMM();
   const routines = db.getRoutines();
   const loc = t();
   for (const r of routines) {
@@ -91,8 +95,7 @@ async function checkRoutines(send: SendFn): Promise<void> {
 }
 
 async function checkHabitReminders(send: SendFn): Promise<void> {
-  const now = new Date();
-  const currentTime = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+  const currentTime = currentHHMM();
   const habits = db.getHabits();
   const loc = t();
   for (const h of habits) {

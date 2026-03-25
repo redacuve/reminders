@@ -242,8 +242,9 @@ export async function handleCommand(text: string, send: SendFn): Promise<void> {
     const id = parseInt(lower.slice(11), 10);
     const habit = db.getHabitById(id);
     if (!habit) { await send(loc.habitNotFound); return; }
+    if (db.isHabitDoneToday(id)) { await send(loc.habitAlreadyDone); return; }
     const updated = db.logHabitDone(id);
-    if (!updated) { await send(loc.habitAlreadyDone); return; }
+    if (!updated) { await send(loc.habitNotFound); return; }
     await send(loc.habitDone(updated.name, updated.streak));
     return;
   }

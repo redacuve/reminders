@@ -127,7 +127,7 @@ export const es = {
   routinesDoneThisWeek: (n: number) => `✅ Rutinas completadas: ${n}`,
   habitStreaks: '🔥 Rachas de hábitos:',
 
-  invalidTime: '❌ Formato de tiempo inválido. Usa HH:MM, +N (minutos desde ahora), "mañana", "mañana (morning)", "tarde", "noche".',
+  invalidTime: '❌ Formato de tiempo inválido. Usa HH:MM, +N (minutos desde ahora), "mañana" (tomorrow), "por la mañana" (morning), "tarde" (afternoon), "noche" (night).',
   invalidArgs: '❌ Argumentos inválidos.',
 
   routineReminder: (name: string) => `⏰ *Rutina Diaria:* ${name}`,

@@ -248,6 +248,14 @@ export function getHabitById(id: number): import('./types').Habit | null {
   return (getDb().prepare('SELECT * FROM habits WHERE id = ?').get(id) as import('./types').Habit) || null;
 }
 
+export function isHabitDoneToday(id: number): boolean {
+  const today = new Date().toISOString().slice(0, 10);
+  const row = getDb().prepare(
+    "SELECT id FROM habit_log WHERE habit_id = ? AND date(done_at) = ?"
+  ).get(id, today);
+  return !!row;
+}
+
 export function logHabitDone(id: number): import('./types').Habit | null {
   const habit = getHabitById(id);
   if (!habit) return null;
