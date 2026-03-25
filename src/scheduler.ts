@@ -2,6 +2,7 @@ import cron from 'node-cron';
 import * as db from './db';
 import { getLocale } from './i18n';
 import { toISOString } from './time-parser';
+import { nextWeekDay, nextMonthDay } from './recurrence';
 
 type SendFn = (msg: string) => Promise<void>;
 
@@ -114,22 +115,4 @@ async function sendWeeklySummary(send: SendFn): Promise<void> {
     }
   }
   await send(lines.join('\n'));
-}
-
-function nextWeekDay(dayOfWeek: number, time: string): string {
-  const [h, m] = time.split(':').map(Number);
-  const now = new Date();
-  const d = new Date(now);
-  d.setHours(h, m, 0, 0);
-  const diff = (dayOfWeek - now.getDay() + 7) % 7 || 7;
-  d.setDate(now.getDate() + diff);
-  return toISOString(d);
-}
-
-function nextMonthDay(dayOfMonth: number, time: string): string {
-  const [h, m] = time.split(':').map(Number);
-  const now = new Date();
-  const d = new Date(now.getFullYear(), now.getMonth(), dayOfMonth, h, m, 0);
-  if (d <= now) d.setMonth(d.getMonth() + 1);
-  return toISOString(d);
 }
